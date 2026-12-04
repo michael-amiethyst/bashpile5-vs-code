@@ -1,0 +1,42 @@
+{
+  "name": "bashpile-extension",
+  "displayName": "bashpile-extension",
+  "description": "Bashpile5 Syntax Highlighter",
+  "repository" : "https://github.com/michael-amiethyst/bashpile5-vs-code",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "bashpile5",
+        "aliases": [
+          "Bashpile5",
+          "bashpile5"
+        ],
+        "extensions": [
+          ".bps"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "bashpile5",
+        "scopeName": "source.bashpile5",
+        "path": "./syntaxes/bashpile5.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build:sublime": "node scripts/build-sublime.js",
+    "package": "vsce package && npm run build:sublime"
+  },
+  "dependencies": {
+    "plist": "^5.1.2"
+  }
+}
