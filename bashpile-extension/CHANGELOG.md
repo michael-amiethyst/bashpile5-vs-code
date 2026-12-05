@@ -4,4 +4,4 @@
 
 - Initial release
 - VSCode extension skeleton
-- JSON script to create `Bashpile5.tmLanguage` file for TextEdit
+- TypeScript script to create `Bashpile5.tmLanguage` file for TextEdit

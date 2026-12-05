@@ -1,3 +1,4 @@
 **/*.vsix
 .idea/
 .vscode/
+**/node_modules/

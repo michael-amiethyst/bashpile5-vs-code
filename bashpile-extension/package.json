@@ -2,7 +2,8 @@
   "name": "bashpile-extension",
   "displayName": "bashpile-extension",
   "description": "Bashpile5 Syntax Highlighter",
-  "repository" : "https://github.com/michael-amiethyst/bashpile5-vs-code",
+  "type": "module",
+  "repository": "https://github.com/michael-amiethyst/bashpile5-vs-code",
   "version": "0.1.0",
   "engines": {
     "vscode": "^1.146.0"
@@ -33,10 +34,17 @@
     ]
   },
   "scripts": {
-    "build:sublime": "node scripts/build-sublime.js",
+    "build:sublime": "node --import tsx scripts/build-sublime.ts",
+    "check:scripts": "tsc --noEmit",
+    "test:scripts": "node --import tsx --test scripts/*.test.ts",
     "package": "vsce package && npm run build:sublime"
   },
   "dependencies": {
     "plist": "^5.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }
