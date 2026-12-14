@@ -34,10 +34,11 @@
     ]
   },
   "scripts": {
-    "build:sublime": "node scripts/build-sublime.ts",
-    "check:scripts": "node_modules/.bin/tsc --noEmit",
     "test:scripts": "node --test scripts/*.test.ts",
-    "package": "vsce package && npm run build:sublime"
+    "check:scripts": "node_modules/.bin/tsc --noEmit",
+    "build:sublime": "node scripts/build-sublime.ts",
+    "package": "vsce package && npm run build:sublime",
+    "verify": "npm run test:scripts && npm run check:scripts && npm run package"
   },
   "dependencies": {
     "plist": "^5.1.2"

@@ -2,12 +2,9 @@
 	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
 	"name": "Bashpile5",
 	"patterns": [
-		{
-			"include": "#keywords"
-		},
-		{
-			"include": "#strings"
-		}
+		{ "include": "#keywords" },
+		{ "include": "#strings" },
+		{ "include": "#comments" }
 	],
 	"repository": {
 		"keywords": {
@@ -20,10 +17,21 @@
 			"name": "string.quoted.double.bashpile5",
 			"begin": "\"",
 			"end": "\"",
+			"patterns": [{
+				"name": "constant.character.escape.bashpile5",
+				"match": "\\\\."
+			}]
+		},
+		"comments": {
 			"patterns": [
 				{
-					"name": "constant.character.escape.bashpile5",
-					"match": "\\\\."
+					"name": "comment.block.documentation.bashpile5",
+					"begin": "/\\*\\*",
+					"end": "\\*/"
+				},
+				{
+					"name": "comment.line.double-slash.bashpile5",
+					"match": "//[^\\r\\n\\f]*"
 				}
 			]
 		}

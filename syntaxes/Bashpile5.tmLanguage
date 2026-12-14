@@ -14,6 +14,10 @@
         <key>include</key>
         <string>#strings</string>
       </dict>
+      <dict>
+        <key>include</key>
+        <string>#comments</string>
+      </dict>
     </array>
     <key>repository</key>
     <dict>
@@ -44,6 +48,26 @@
             <string>constant.character.escape.bashpile5</string>
             <key>match</key>
             <string>\\.</string>
+          </dict>
+        </array>
+      </dict>
+      <key>comments</key>
+      <dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>name</key>
+            <string>comment.block.documentation.bashpile5</string>
+            <key>begin</key>
+            <string>/\*\*</string>
+            <key>end</key>
+            <string>\*/</string>
+          </dict>
+          <dict>
+            <key>name</key>
+            <string>comment.line.double-slash.bashpile5</string>
+            <key>match</key>
+            <string>//[^\r\n\f]*</string>
           </dict>
         </array>
       </dict>

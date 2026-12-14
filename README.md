@@ -2,6 +2,11 @@
 VS Code / tmLanguage syntax highlighter
 
 
+## Build
+
+ - `npm run verify`
+
+
 ## Notes
 
 To start editing with Visual Studio Code, use the following commands:
