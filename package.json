@@ -4,7 +4,7 @@
   "description": "Bashpile5 Syntax Highlighter",
   "type": "module",
   "repository": "https://github.com/michael-amiethyst/bashpile5-vs-code",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "engines": {
     "vscode": "^1.146.0"
   },
