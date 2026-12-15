@@ -10,7 +10,7 @@
 		"keywords": {
 			"patterns": [{
 				"name": "keyword.control.bashpile5",
-				"match": "\\b(if|while|for|return)\\b"
+				"match": "\\b(boolean|integer|float|string|list|map|reference|function|return|print|true|false|if|else|switch|case|default|pass|while|for|in|import|arguments|all|splat|exported|readonly|listOf)\\b"
 			}]
 		},
 		"strings": {

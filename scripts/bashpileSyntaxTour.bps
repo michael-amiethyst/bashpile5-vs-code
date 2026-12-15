@@ -1,0 +1,95 @@
+/**
+    Bashpile5 syntax tour as of v 0.22.0.
+    This for UAT testing.  Display in an IDE with an integrated Bashpile Syntax Highlighter.
+*/
+
+printf "This is a shell-line statement\n"
+
+// Typed declarations, modifiers, and reassignment.
+isReady: boolean = true
+attempts: integer = 2
+ratio: float = 1.5
+captain: string = "Picard"
+samplePath: string = "scripts/bashpileSyntaxTour.bps"
+crewList: list = "list-typed placeholder"
+crewMap: map = "map-typed placeholder"
+crewHandle: reference = "reference-typed placeholder"
+readonly exported callSign: string = "Enterprise"
+
+attempts = attempts + 1 // trailing line comment
+captain = captain + " of the Enterprise"
+
+// Printing literals, variables, strings, and command-line arguments.
+print("Hello, " + captain, "Ready: ", isReady)
+print(true, false, 'single-quoted string', "double-quoted string")
+print(arguments[1], arguments[all], arguments[splat])
+
+// Numeric, string, and parenthesized arithmetic expressions.
+print(-1, .5, 1.0)
+print(attempts + 3, attempts - 1, attempts * 2, attempts / 2)
+print(1.5 + .5, 3.0 - 1.0, 6.0 * 2.0, 8.0 / 2.0)
+print((attempts + 1) * 2)
+print("Number " + "One")
+
+// Type casts and prefix/postfix increment and decrement.
+print(attempts as float, ratio as integer)
+print(attempts++, ++attempts, attempts--, --attempts)
+print(not isReady)
+
+// Comparisons: <, <=, >, >=, ==, and !=.
+if (attempts < 1):
+    print("less than")
+else if (attempts <= 1):
+    print("less than or equal")
+else if (attempts > 1):
+    print("greater than")
+else if (attempts >= 1):
+    print("greater than or equal")
+else if (attempts == 1):
+    print("equal")
+else if (attempts != 1):
+    print("not equal")
+else:
+    print("fallback")
+
+// Word-based unary tests and boolean combining operators.
+if (isEmpty ""):
+    print("empty")
+else if (isNotEmpty captain):
+    print("not empty")
+else if (exists samplePath):
+    print("exists")
+else if (doesNotExist "missing.bps"):
+    print("does not exist")
+else if (regularFileExists samplePath):
+    print("regular file")
+else if (directoryExists "scripts"):
+    print("directory")
+else if (attempts > 0 and attempts < 10 or not isReady):
+    print("and / or / not")
+
+// Bash unary file and string operators accepted by the lexer/parser.
+if (-a samplePath or -b samplePath or -c samplePath or -d samplePath or -e samplePath or -f samplePath or -g samplePath or -h samplePath or -k samplePath or -n captain or -o samplePath or -p samplePath or -r samplePath or -s samplePath or -t 0 or -u samplePath or -v captain or -w samplePath or -x samplePath or -z captain or -G samplePath or -L samplePath or -N samplePath or -O samplePath or -R samplePath or -S samplePath):
+    print("Bash unary test")
+
+// Switch cases support literal and character-class glob patterns.
+switch (captain):
+    case Picard:
+        print("Captain")
+    case [A-Z]:
+        print("Starts with a capital letter")
+    default:
+        print("Other")
+
+// File-line iteration can bind one or several typed columns.
+for(first: string, last: string in "crew.csv"):
+    print(first + " " + last)
+
+// Shell-string expressions: command substitution, loose mode, and raw Bash.
+print("captured: " + $(printf "%s" "command substitution"))
+print("nested: " + $(printf "%s" "$(printf nested)"))
+print(l$(printf "%s" "loose shell string"))
+b(IFS=" ")
+
+// A top-level expression statement.
+$(false) or true

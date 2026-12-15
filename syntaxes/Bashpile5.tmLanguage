@@ -29,7 +29,7 @@
             <key>name</key>
             <string>keyword.control.bashpile5</string>
             <key>match</key>
-            <string>\b(if|while|for|return)\b</string>
+            <string>\b(boolean|integer|float|string|list|map|reference|function|return|print|true|false|if|else|switch|case|default|pass|while|for|in|import|arguments|all|splat|exported|readonly|listOf)\b</string>
           </dict>
         </array>
       </dict>
