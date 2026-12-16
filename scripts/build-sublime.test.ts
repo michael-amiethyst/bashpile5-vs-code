@@ -27,7 +27,7 @@ test("conversion removes the VS Code schema, sets Sublime fileTypes, and preserv
 
   assert.deepEqual(converted, {
     name: "Bashpile5",
-    fileTypes: ["bp5"],
+    fileTypes: ["bps", "bp5"],
     patterns: [{ include: "#keywords" }],
   });
   assert.equal(source.$schema, "https://example.invalid/grammar.schema.json");
@@ -90,7 +90,7 @@ test("buildSublime creates missing output directories and writes a parseable pli
     assert.ok(parsed && typeof parsed === "object" && !Array.isArray(parsed));
     const parsedGrammar = parsed as Record<string, PlistValue>;
     assert.equal(parsedGrammar.name, "Bashpile5");
-    assert.deepEqual(parsedGrammar.fileTypes, ["bp5"]);
+    assert.deepEqual(parsedGrammar.fileTypes, ["bps", "bp5"]);
     assert.deepEqual(parsedGrammar.patterns, [{ include: "#strings" }]);
     assert.equal("$schema" in parsedGrammar, false);
   });

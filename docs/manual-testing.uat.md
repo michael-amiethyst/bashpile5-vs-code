@@ -7,6 +7,9 @@ you'll need to restart IDEA and possibly clear the caches.
 
 Rebuilding with the project closed may work as well.
 
+Default variable text is unhighlighted.  Change by going to Settings -> Editor -> Color Scheme -> Language Defaults.
+Then pick Identifiers -> Local Variable to change the style.
+
 ## Text Mate
 
 TODO, copy something in syntaxes/ into a user dir.

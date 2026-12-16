@@ -68,7 +68,7 @@ export function convertGrammar(value: JsonValue): Grammar {
 
   const grammar = { ...value } as Grammar;
   delete grammar.$schema;
-  grammar.fileTypes = ["bp5"];
+  grammar.fileTypes = ["bps", "bp5"];
   return grammar;
 }
 

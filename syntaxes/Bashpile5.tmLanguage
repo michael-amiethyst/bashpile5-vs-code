@@ -18,6 +18,10 @@
         <key>include</key>
         <string>#comments</string>
       </dict>
+      <dict>
+        <key>include</key>
+        <string>#variables</string>
+      </dict>
     </array>
     <key>repository</key>
     <dict>
@@ -29,7 +33,7 @@
             <key>name</key>
             <string>keyword.control.bashpile5</string>
             <key>match</key>
-            <string>\b(boolean|integer|float|string|list|map|reference|function|return|print|true|false|if|else|switch|case|default|pass|while|for|in|import|arguments|all|splat|exported|readonly|listOf)\b</string>
+            <string>\b(boolean|integer|float|string|list|map|reference|function|return|print|true|false|not|if|else|switch|case|default|pass|while|for|in|import|arguments|all|splat|exported|readonly|listOf)\b</string>
           </dict>
         </array>
       </dict>
@@ -71,11 +75,24 @@
           </dict>
         </array>
       </dict>
+      <key>variables</key>
+      <dict>
+        <key>patterns</key>
+        <array>
+          <dict>
+            <key>name</key>
+            <string>variable.other.bashpile5</string>
+            <key>match</key>
+            <string>[a-zA-Z_][a-zA-Z0-9_]*</string>
+          </dict>
+        </array>
+      </dict>
     </dict>
     <key>scopeName</key>
     <string>source.bashpile5</string>
     <key>fileTypes</key>
     <array>
+      <string>bps</string>
       <string>bp5</string>
     </array>
   </dict>
